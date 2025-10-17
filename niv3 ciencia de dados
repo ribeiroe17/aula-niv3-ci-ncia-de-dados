@@ -1,0 +1,20 @@
+import pandas as pd 
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
+# Simulação de dados
+dados = pd.DataFrame ({
+    'tempo': np.arange(1,101)
+    'receita': np.exp(np.arange(1,101)/10)
+
+})
+
+# Transformação logarítimica
+dados['log_receita'] = np.log (dados['receita'])
+
+# Verificação da relação linear
+sns.Implot(x='tempo', y='log_receita', data=dados)
+plt.title('Tranformação Logarítimica para Linearizar a Relação')
+plt.show()
